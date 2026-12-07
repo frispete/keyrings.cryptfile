@@ -11,6 +11,8 @@ Fixes: https://github.com/frispete/keyrings.cryptfile/issues/34
 - Tests: don't leak environment variables between tests, collect the OCB test class (typo),
   and adapt `test_empty_username` to newer keyring versions (empty usernames stay rejected,
   because they cannot be stored in an INI file).
+- Keep escaping '_' in service and username names (reverts PR #33): treating it as a legal
+  character breaks lookup and decryption of existing entries containing an underscore.
 - Drop support for Python < 3.7, add Python 3.12 and 3.13 to classifiers and CI.
 
 1.4.0

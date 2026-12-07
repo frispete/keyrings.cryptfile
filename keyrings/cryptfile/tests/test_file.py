@@ -214,3 +214,11 @@ class TestUncryptedFileKeyring(FileKeyringTests):
         assert os.path.exists(self.keyring.file_path)
         group_other_perms = os.stat(self.keyring.file_path).st_mode & 0o077
         assert group_other_perms == 0
+
+
+def test_escape_underscore():
+    # '_' is the escape character itself, so it must be escaped as well:
+    # otherwise the mapping is ambiguous and existing entries with an
+    # underscore in service or username would no longer be found.
+    assert escape_for_ini('a_b') == 'a_5Fb'
+    assert escape_for_ini('_41') == '_5F41'
