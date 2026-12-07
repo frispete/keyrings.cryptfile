@@ -60,16 +60,20 @@ jobs:
             tox: py311
             action: "3.11"
             implementation: cpython
-          - name: PyPy 3.7
-            tox: pypy37
-            action: pypy-3.7
-            implementation: pypy
+          - name: CPython 3.12
+            tox: py312
+            action: "3.12"
+            implementation: cpython
+          - name: CPython 3.13
+            tox: py313
+            action: "3.13"
+            implementation: cpython
           - name: PyPy 3.8
             tox: pypy38
             action: pypy-3.8
             implementation: pypy
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Set up ${{ matrix.python.name }}
         uses: actions/setup-python@v4
         with:

@@ -1,7 +1,17 @@
-1.4.1 (unreleased)
-==================
+1.4.2
+=====
+Note: 1.4.1 was tagged, but never published to PyPI; its changes are included here.
+Fixes: https://github.com/frispete/keyrings.cryptfile/issues/34
+
 - Support for pulling the database from from the environment variable `KEYRING_CRYPTFILE_PASSWORD`
 - Support for customizing the location of the encrypted file config with the environment variable `KEYRING_CRYPTFILE_PATH`
+- Report a wrong password consistently as `ValueError("Incorrect Password")`, also for the AEAD
+  (Argon2) schemes, which previously leaked a raw "MAC check failed" error.
+- Replace `assert` based checks with explicit errors, so they survive `python -O`.
+- Tests: don't leak environment variables between tests, collect the OCB test class (typo),
+  and adapt `test_empty_username` to newer keyring versions (empty usernames stay rejected,
+  because they cannot be stored in an INI file).
+- Drop support for Python < 3.7, add Python 3.12 and 3.13 to classifiers and CI.
 
 1.4.0
 =====

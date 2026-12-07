@@ -61,5 +61,12 @@ target/
 # Editor backups
 *~
 
-# eric project
-*.e4p
+# local leftovers
+.pytest_cache/
+*.orig
+/cryptfile_pass.cfg
+/delete_old_cluster.sh
+/internal/
+/python-keyrings.cryptfile
+/tmp/
+keyrings/cryptfile/tests/cp1.4.1.cfg

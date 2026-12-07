@@ -34,6 +34,12 @@ class FileKeyringTests(BackendBasicTests):
             if e.errno != errno.ENOENT:  # No such file or directory
                 raise
 
+    def test_empty_username(self):
+        # Empty usernames cannot be stored in an INI file, so they are
+        # rejected explicitly (newer keyring versions only deprecate them).
+        with pytest.raises(ValueError):
+            self.set_password('service1', '', 'password1')
+
     def get_config(self):
         # setting a password triggers keyring file creation
         config = configparser.RawConfigParser()

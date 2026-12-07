@@ -204,8 +204,10 @@ class EncryptedKeyring(Encrypted, Keyring):
                 )
         try:
             ref_pw = self.get_password('keyring-setting', 'password reference')
-            assert ref_pw == 'password reference value'
-        except AssertionError:
+        except ValueError:
+            # authenticated ciphers fail the integrity check on a wrong key
+            ref_pw = None
+        if ref_pw != 'password reference value':
             self._lock()
             raise ValueError("Incorrect Password")
 
@@ -239,7 +241,8 @@ class EncryptedKeyring(Encrypted, Keyring):
             data[key] = decodebytes(data[key].encode())
         cipher = self._create_cipher(self.keyring_key, data['salt'], data['IV'])
         plaintext = cipher.decrypt(data['password_encrypted'])
-        assert plaintext.startswith(self.pw_prefix)
+        if not plaintext.startswith(self.pw_prefix):
+            raise ValueError("Incorrect Password")
         return plaintext[3:]
 
     def _migrate(self, keyring_password=None):
